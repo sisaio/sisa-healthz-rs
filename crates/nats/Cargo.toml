@@ -1,0 +1,29 @@
+[package]
+name = "sisa-healthz-nats"
+description = "A NATS health check for Sisa Healthz, on an async-nats client"
+version.workspace = true
+authors.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+readme.workspace = true
+# The tests use sisa-healthz-testing, which isn't published, so a downloaded crate couldn't
+# build them.
+exclude = ["tests/"]
+keywords = ["health-check", "nats", "messaging", "readiness"]
+categories = ["network-programming", "asynchronous"]
+
+[lints]
+workspace = true
+
+[dependencies]
+# The contract this crate implements.
+sisa-healthz-core = { workspace = true }
+
+# The client whose connection the check reads and flushes.
+async-nats = { workspace = true }
+
+[dev-dependencies]
+sisa-healthz-testing = { workspace = true }
+tokio = { workspace = true, features = ["macros"] }
