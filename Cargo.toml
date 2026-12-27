@@ -1,0 +1,104 @@
+# The library crates and the example application.
+[workspace]
+members = ["crates/*", "examples/*"]
+resolver = "3"
+
+[workspace.package]
+version = "0.0.1"
+authors = ["Sang Au <auvansang@outlook.com>"]
+edition = "2024"
+rust-version = "1.94"
+license = "MIT"
+repository = "https://github.com/sisaio/sisa-healthz-rs"
+readme = "README.md"
+
+# Lints every package takes, through its `[lints] workspace = true`, for all its targets: library,
+# tests, benches and examples. The same block is in every sisaio crate repository.
+#
+# No unsafe code, and every public item has docs and a `Debug` implementation.
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_debug_implementations = "warn"
+missing_docs = "warn"
+
+# A name means one thing in its scope: a new binding may reuse one only for the same value
+# converted, such as `let name = name.into()`. Names are whole words, so no name is a single
+# letter. Library code returns errors: no `unwrap` outside tests (clippy.toml allows it there), and
+# no `dbg!` or `todo!` left behind.
+[workspace.lints.clippy]
+shadow_unrelated = "warn"
+min_ident_chars = "warn"
+unwrap_used = "warn"
+dbg_macro = "warn"
+todo = "warn"
+
+[workspace.dependencies]
+# The library crates, at the coordinated version.
+sisa-healthz = { path = "crates/sisa-healthz", version = "0.0.1" }
+sisa-healthz-core = { path = "crates/core", version = "0.0.1" }
+sisa-healthz-http = { path = "crates/http", version = "0.0.1" }
+sisa-healthz-postgres = { path = "crates/postgres", version = "0.0.1" }
+sisa-healthz-redis = { path = "crates/redis", version = "0.0.1" }
+sisa-healthz-nats = { path = "crates/nats", version = "0.0.1" }
+sisa-healthz-grpc = { path = "crates/grpc", version = "0.0.1" }
+
+# Async building blocks: the poller task, per-check timeouts, and running checks side by side.
+# Tests and the example add `macros` for `#[tokio::test]` and `#[tokio::main]`.
+tokio = { version = "1.53.3", features = ["rt", "time"] }
+futures-util = { version = "0.3.34", default-features = false, features = ["std"] }
+tracing = { version = "0.1.44" }
+
+# The OpenTelemetry metrics API: the registry records through it, and the application installs
+# the SDK.
+opentelemetry = { version = "0.33.1", default-features = false, features = ["metrics"] }
+opentelemetry_sdk = { version = "0.33.1" }
+# The SDK the example service installs: OTLP traces and metrics, and JSON logs. It is built on the
+# same `opentelemetry` version, so its meter provider is the one the registry records into. No
+# library crate depends on it.
+sisa-telemetry = { version = "0.1.0" }
+
+# Error types: the mechanical `Display` and `Error` implementations.
+thiserror = { version = "2.0.21" }
+
+# Serialization: settings, and the `application/health+json` report.
+serde = { version = "1.0.228", features = ["derive"] }
+serde_json = { version = "1.0.154" }
+
+# The web framework of the example service and of the tests that send a request to a router. No
+# library crate depends on it.
+axum = { version = "0.8.9", default-features = false }
+tower = { version = "0.5.2", default-features = false }
+
+# The gRPC health service: the router it is mounted on, which serves gRPC, gRPC-Web and Connect
+# clients, and the `grpc.health.v1.Health` protocol. No client is turned on.
+connectrpc = { version = "0.10.0", default-features = false }
+connectrpc-health = { version = "0.10.0", default-features = false }
+
+# The clients the dependency checks run on, without default features no check uses.
+sqlx = { version = "0.9.0", default-features = false, features = ["postgres", "runtime-tokio"] }
+redis = { version = "1.7.1", default-features = false, features = ["tokio-comp"] }
+async-nats = { version = "0.53.0" }
+
+# Tests: the shared helpers, and a server per test in Docker.
+sisa-healthz-testing = { path = "crates/testing" }
+testcontainers = { version = "0.29.2", default-features = false }
+
+# Development and test builds keep line tables for backtraces but no full debug information, and
+# dependencies carry none, which shortens builds and links. This follows the Cargo book's
+# "Optimizing Build Performance" guide. `cargo test` uses this profile too.
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+debug = false
+
+# A debugger session needs full debug information: `cargo build --profile debugging`.
+[profile.debugging]
+inherits = "dev"
+debug = true
+
+# Release builds keep Cargo's defaults, which applications also get, so measurements stay
+# representative. Profilers need line tables: `cargo build --profile profiling`.
+[profile.profiling]
+inherits = "release"
+debug = "line-tables-only"

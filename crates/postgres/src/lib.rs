@@ -1,0 +1,55 @@
+//! A PostgreSQL check for Sisa Healthz: `SELECT 1` on a connection from the application's
+//! own [sqlx](https://docs.rs/sqlx) pool, so it fails when the pool can't reach the server or has
+//! no connection to spare.
+//!
+//! ```no_run
+//! use sisa_healthz_core::HealthRegistry;
+//! use sisa_healthz_postgres::{PostgresCheck, sqlx::PgPool};
+//!
+//! # async fn example() -> Result<(), Box<dyn std::error::Error>> {
+//! let pool = PgPool::connect("postgres://app@localhost/app").await?;
+//! let registry = HealthRegistry::builder()
+//!     .check("postgres", PostgresCheck::new(pool))
+//!     .build()?;
+//! # let _ = registry;
+//! # Ok(())
+//! # }
+//! ```
+//!
+//! The report shows the pool's size and idle connections, so a pool that runs out shows there.
+//! The check waits for a connection like any query does, and a check the registry stops at its
+//! timeout reports no pool details, so keep the pool's acquire timeout under the check's timeout
+//! to see the pool's own error and the details.
+
+use sisa_healthz_core::{CheckContext, HealthCheck, HealthResult};
+pub use sqlx;
+use sqlx::PgPool;
+
+/// Checks a PostgreSQL server through an sqlx pool with `SELECT 1`.
+#[derive(Debug, Clone)]
+pub struct PostgresCheck {
+    pool: PgPool,
+}
+
+impl PostgresCheck {
+    /// A check on `pool`. The pool is cheap to clone, so pass a clone of the application's own.
+    pub fn new(pool: PgPool) -> Self {
+        Self { pool }
+    }
+}
+
+// Runs `SELECT 1` and reports the pool's size beside it.
+impl HealthCheck for PostgresCheck {
+    async fn check(&self, _context: &CheckContext) -> HealthResult {
+        let selected: Result<i32, sqlx::Error> =
+            sqlx::query_scalar("SELECT 1").fetch_one(&self.pool).await;
+        let result = match selected {
+            Ok(_) => HealthResult::healthy(),
+            Err(error) => HealthResult::unhealthy("PostgreSQL check failed").with_error(&error),
+        };
+
+        result
+            .with_detail("pool_size", self.pool.size())
+            .with_detail("pool_idle", self.pool.num_idle())
+    }
+}
