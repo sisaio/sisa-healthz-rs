@@ -2870,7 +2870,7 @@ checksum = "e3a9fe34e3e7a50316060351f37187a3f546bce95496156754b601a5fa71b76e"
 
 [[package]]
 name = "sisa-healthz"
-version = "0.0.1"
+version = "0.1.0"
 dependencies = [
  "sisa-healthz-core",
  "sisa-healthz-grpc",
@@ -2883,7 +2883,7 @@ dependencies = [
 
 [[package]]
 name = "sisa-healthz-core"
-version = "0.0.1"
+version = "0.1.0"
 dependencies = [
  "futures-util",
  "opentelemetry",
@@ -2897,7 +2897,7 @@ dependencies = [
 
 [[package]]
 name = "sisa-healthz-example-axum-service"
-version = "0.0.1"
+version = "0.1.0"
 dependencies = [
  "axum",
  "redis",
@@ -2910,7 +2910,7 @@ dependencies = [
 
 [[package]]
 name = "sisa-healthz-grpc"
-version = "0.0.1"
+version = "0.1.0"
 dependencies = [
  "axum",
  "connectrpc",
@@ -2923,7 +2923,7 @@ dependencies = [
 
 [[package]]
 name = "sisa-healthz-http"
-version = "0.0.1"
+version = "0.1.0"
 dependencies = [
  "axum",
  "serde_json",
@@ -2933,7 +2933,7 @@ dependencies = [
 
 [[package]]
 name = "sisa-healthz-nats"
-version = "0.0.1"
+version = "0.1.0"
 dependencies = [
  "async-nats",
  "sisa-healthz-core",
@@ -2943,7 +2943,7 @@ dependencies = [
 
 [[package]]
 name = "sisa-healthz-postgres"
-version = "0.0.1"
+version = "0.1.0"
 dependencies = [
  "sisa-healthz-core",
  "sisa-healthz-testing",
@@ -2953,7 +2953,7 @@ dependencies = [
 
 [[package]]
 name = "sisa-healthz-redis"
-version = "0.0.1"
+version = "0.1.0"
 dependencies = [
  "redis",
  "sisa-healthz-core",
@@ -2963,7 +2963,7 @@ dependencies = [
 
 [[package]]
 name = "sisa-healthz-testing"
-version = "0.0.1"
+version = "0.1.0"
 dependencies = [
  "testcontainers",
  "tokio",
