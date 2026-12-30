@@ -1,6 +1,6 @@
 # Crate: sisa-healthz-postgres
 
-Status: **Implemented** · Unreleased · Label: `area:postgres` · Commit scope: `postgres`
+Status: **Implemented** in 0.1.0 · Published: yes · Label: `area:postgres` · Commit scope: `postgres`
 
 ## Purpose
 

@@ -1,6 +1,6 @@
 # Crate: sisa-healthz-nats
 
-Status: **Implemented** · Unreleased · Label: `area:nats` · Commit scope: `nats`
+Status: **Implemented** in 0.1.0 · Published: yes · Label: `area:nats` · Commit scope: `nats`
 
 ## Purpose
 

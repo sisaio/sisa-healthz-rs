@@ -1,11 +1,8 @@
 # Architecture decision records
 
-Records 0001–0007 came from the [original project](https://github.com/sisaio/sisa-health-checks-rs/tree/e5ce7ce56d36e7b31b291cfe6b9091284b9fa209).
-Their historical package names, versions and pull request links refer to that project.
-
 Short records of significant decisions: why, not only what. The rules:
 
-1. Copy [0000-template.md](0000-template.md) to the next number, such as `0007-short-title.md`.
+1. Copy [0000-template.md](0000-template.md) to the next number, such as `0042-short-title.md`.
 2. Open it as **Proposed** in the PR that needs it. It becomes **Accepted** when the PR merges.
 3. Never rewrite an accepted ADR. Write a new one and mark the old one **Superseded by
    ADR-XXXX**.
@@ -14,6 +11,7 @@ Short records of significant decisions: why, not only what. The rules:
 
 Don't re-propose an accepted decision without new evidence.
 
+<!-- own: records -->
 | # | Decision | Status |
 | --- | --- | --- |
 | [0001](0001-probes-follow-the-kubernetes-api-server.md) | `/livez` and `/readyz` with no `/healthz` or `/startupz`; 200 to pass and 503 to fail; plain text in the API server's format | Accepted |
@@ -23,3 +21,4 @@ Don't re-propose an accepted decision without new evidence.
 | [0005](0005-a-check-is-a-trait-with-async-fn.md) | A check is a trait with `async fn`, erased inside the registry | Accepted |
 | [0006](0006-grpc-health-on-connectrpc.md) | gRPC health runs on connectrpc and serves `Check` only, no `Watch` | Accepted |
 | [0007](0007-update-connectrpc-together.md) | Update connectrpc and connectrpc-health together | Proposed |
+<!-- end own -->

@@ -1,6 +1,6 @@
 # Crate: sisa-healthz-core
 
-Status: **Implemented** · Unreleased · Label: `area:core` · Commit scope: `core`
+Status: **Implemented** in 0.1.0 · Published: yes · Label: `area:core` · Commit scope: `core`
 
 ## Purpose
 

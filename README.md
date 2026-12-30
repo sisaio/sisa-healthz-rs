@@ -2,16 +2,20 @@
 
 [![CI](https://github.com/sisaio/sisa-healthz-rs/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/sisaio/sisa-healthz-rs/actions/workflows/ci.yml)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/sisaio/sisa-healthz-rs/badge)](https://scorecard.dev/viewer/?uri=github.com/sisaio/sisa-healthz-rs)
-[![MSRV](https://img.shields.io/badge/MSRV-1.94-blue)](https://github.com/sisaio/sisa-healthz-rs/blob/main/Cargo.toml)
+[![codecov](https://codecov.io/gh/sisaio/sisa-healthz-rs/graph/badge.svg)](https://codecov.io/gh/sisaio/sisa-healthz-rs)
+[![crates.io](https://img.shields.io/crates/v/sisa-healthz.svg)](https://crates.io/crates/sisa-healthz)
+[![docs.rs](https://img.shields.io/docsrs/sisa-healthz)](https://docs.rs/sisa-healthz)
+[![MSRV](https://img.shields.io/crates/msrv/sisa-healthz)](https://github.com/sisaio/sisa-healthz-rs/blob/main/Cargo.toml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/sisaio/sisa-healthz-rs/blob/main/LICENSE)
 
+<!-- own: readme -->
 Kubernetes-style health checks for Rust services: a registry that runs checks in the background,
 `/livez` and `/readyz` probes that answer from the latest results, an `application/health+json`
 report, the gRPC health service, and ready-made checks for PostgreSQL, Redis and NATS.
 
-The project name is Sisa Healthz. Use `/livez` for restart decisions and `/readyz` for traffic.
-The detailed JSON report uses `/health`. See [the probe decision](docs/adr/0001-probes-follow-the-kubernetes-api-server.md)
-and [the report decision](docs/adr/0003-the-report-format.md) for why these are separate.
+Use `/livez` for restart decisions, `/readyz` for traffic and `/health` for the detailed JSON report.
+The decisions on [the probes](docs/adr/0001-probes-follow-the-kubernetes-api-server.md) and
+[the report](docs/adr/0003-the-report-format.md) say why these are separate.
 
 ## What you get
 
@@ -29,10 +33,8 @@ also its own crate (`sisa-healthz-core`, `-http`, `-grpc`, `-postgres`, `-redis`
 
 ## Quick start
 
-Until the first crates.io release, install the crate from Git.
-
 ```sh
-cargo add sisa-healthz --git https://github.com/sisaio/sisa-healthz-rs --features http,postgres,redis,nats
+cargo add sisa-healthz --features http,postgres,redis,nats
 ```
 
 ```rust,ignore
@@ -195,21 +197,16 @@ installs the SDK that exports them, before it builds the registry; the example s
 with one call to [sisa-telemetry](https://crates.io/crates/sisa-telemetry)'s `init`.
 [docs/observability.md](https://github.com/sisaio/sisa-healthz-rs/blob/main/docs/observability.md)
 lists them and what to alert on.
+<!-- end own -->
 
 ## More
 
-- [Docs](https://github.com/sisaio/sisa-healthz-rs/blob/main/docs/README.md): the
-  architecture, each crate's spec, the formats, the flows, observability and the decisions.
+- [Docs](https://github.com/sisaio/sisa-healthz-rs/blob/main/docs/README.md): how the crates fit and what
+  they guarantee, each crate's spec, and the decisions.
 - [Roadmap](https://github.com/sisaio/sisa-healthz-rs/blob/main/ROADMAP.md) and
   [changelog](https://github.com/sisaio/sisa-healthz-rs/blob/main/CHANGELOG.md).
-- [Contributing](https://github.com/sisaio/sisa-healthz-rs/blob/main/CONTRIBUTING.md):
-  building, testing and conventions.
-- [Security](https://github.com/sisaio/sisa-healthz-rs/blob/main/SECURITY.md): reporting
-  a vulnerability.
+- [Contributing](https://github.com/sisaio/sisa-healthz-rs/blob/main/CONTRIBUTING.md): building, testing
+  and conventions.
+- [Security](https://github.com/sisaio/sisa-healthz-rs/blob/main/SECURITY.md): reporting a vulnerability.
 
-Rust 1.94 or newer. MIT licensed.
-
-## Origin
-
-Based on [sisa-health-checks-rs at e5ce7ce](https://github.com/sisaio/sisa-health-checks-rs/tree/e5ce7ce56d36e7b31b291cfe6b9091284b9fa209)
-under the [MIT license](LICENSE). This repository has its own release history.
+MIT licensed.

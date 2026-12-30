@@ -43,9 +43,8 @@ if let Err(error) = telemetry.shutdown(Duration::from_secs(2)) {
 | The logs | JSON on stdout at `info` | `log.format` and `log.filter` |
 
 While no Collector answers, the service runs the same and each failed export is logged.
-sisa-telemetry 0.1.0 has limits: the logs go to stdout only, not over OTLP; the export has no TLS,
-so the Collector is a sidecar or on the node; and `RUST_LOG` is not read, the filter is
-`log.filter`.
+The logs go to stdout, and over OTLP too with `log.otlp`. The export has no TLS, so the Collector is
+a sidecar or on the node, and `RUST_LOG` is not read: the filter is `log.filter`.
 
 In a test, `sisa_telemetry::testing::capture()`, from its `testing` feature, takes the place of
 `init` and keeps the metrics in memory. Call it before the registry's first poll, in a test binary

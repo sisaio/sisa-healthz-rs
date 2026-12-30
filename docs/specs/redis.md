@@ -1,6 +1,6 @@
 # Crate: sisa-healthz-redis
 
-Status: **Implemented** · Unreleased · Label: `area:redis` · Commit scope: `redis`
+Status: **Implemented** in 0.1.0 · Published: yes · Label: `area:redis` · Commit scope: `redis`
 
 ## Purpose
 
