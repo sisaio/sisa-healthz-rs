@@ -34,7 +34,9 @@ choice, not a vulnerability.
 
 Each GitHub release carries the crates' `.crate` files as crates.io serves them, checked against
 a packaging of the tagged source, and a Sigstore bundle with their SLSA build provenance, made by
-the release workflow. Check a downloaded crate with the GitHub CLI:
+the release workflow.
+
+Check a downloaded crate with the GitHub CLI:
 
 ```sh
 gh attestation verify sisa-healthz-<version>.crate --repo sisaio/sisa-healthz-rs \

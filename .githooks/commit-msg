@@ -13,7 +13,7 @@ SCOPES='core|http|grpc|postgres|redis|nats|testing|facade|deps|docs|release'
 
 # The message as Git keeps it: without its comments, or the diff `git commit -v` puts below a cut.
 file=$1
-message() { sed '/^. -* >8 -*$/,$d' "$file" | git stripspace --strip-comments; }
+message() { sed '/ -\{24\} >8 -\{24\}$/,$d' "$file" | git stripspace --strip-comments; }
 subject=$(message | head -n 1)
 
 fail() {
