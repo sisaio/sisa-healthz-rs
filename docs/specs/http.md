@@ -1,6 +1,6 @@
 # Crate: sisa-healthz-http
 
-Status: **Implemented** · Unreleased · Label: `area:http` · Commit scope: `http`
+Status: **Implemented** in 0.1.0 · Published: yes · Label: `area:http` · Commit scope: `http`
 
 ## Purpose
 

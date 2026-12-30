@@ -1,6 +1,6 @@
 # Crate: sisa-healthz-grpc
 
-Status: **Implemented** · Unreleased · Label: `area:grpc` · Commit scope: `grpc`
+Status: **Implemented** in 0.1.0 · Published: yes · Label: `area:grpc` · Commit scope: `grpc`
 
 ## Purpose
 

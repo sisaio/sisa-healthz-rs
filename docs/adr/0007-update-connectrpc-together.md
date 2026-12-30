@@ -6,10 +6,8 @@
 
 ## Context
 
-On 2026-12-27 we built the separate updates in
-[PR 42](https://github.com/sisaio/sisa-health-checks-rs/pull/42) and
-[PR 43](https://github.com/sisaio/sisa-health-checks-rs/pull/43). Each resolves both connectrpc
-0.9 and 0.10. The checker and the health service then disagree on the types of `ConnectError`
+On 2026-12-27 we built the updates of the two crates apart, one pull request each. Each resolves
+both connectrpc 0.9 and 0.10. The checker and the health service then disagree on the types of `ConnectError`
 and `Router`, so the gRPC crate fails to compile.
 
 ## Decision
