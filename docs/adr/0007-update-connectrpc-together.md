@@ -1,8 +1,8 @@
 # ADR-0007: Update connectrpc and connectrpc-health together
 
-- Status: **Proposed**
+- Status: **Accepted**
 - Date: 2026-12-27
-- Deciders: Pending maintainer review
+- Deciders: Sang Au
 
 ## Context
 

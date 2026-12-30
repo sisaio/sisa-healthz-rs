@@ -12,7 +12,7 @@ changes to clients that balance on health.
 
 ## Decision
 
-- `sisa-health-checks-grpc` serves `grpc.health.v1.Health` on a connectrpc router.
+- `sisa-healthz-grpc` serves `grpc.health.v1.Health` on a connectrpc router.
 - It serves `Check` only. `Watch` answers `UNIMPLEMENTED`, which the protocol allows.
 
 ## Consequences
