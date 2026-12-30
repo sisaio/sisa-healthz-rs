@@ -12,7 +12,7 @@ routes, dropped before 0.0.1, which tied it to one major version of one framewor
 
 ## Decision
 
-- `sisa-health-checks-http` gives each answer as plain data: a status code, a content type, a
+- `sisa-healthz-http` gives each answer as plain data: a status code, a content type, a
   `Cache-Control` value and a body. It uses no `http` crate types.
 - There is no crate per web framework. An application writes the handlers that copy an answer
   into its own response; the http crate's docs and the example service show them.

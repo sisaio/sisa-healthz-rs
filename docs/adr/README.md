@@ -20,5 +20,5 @@ Don't re-propose an accepted decision without new evidence.
 | [0004](0004-results-from-a-background-poller.md) | Results come from a background poller, not per request; degraded passes the probes | Accepted |
 | [0005](0005-a-check-is-a-trait-with-async-fn.md) | A check is a trait with `async fn`, erased inside the registry | Accepted |
 | [0006](0006-grpc-health-on-connectrpc.md) | gRPC health runs on connectrpc and serves `Check` only, no `Watch` | Accepted |
-| [0007](0007-update-connectrpc-together.md) | Update connectrpc and connectrpc-health together | Proposed |
+| [0007](0007-update-connectrpc-together.md) | Update connectrpc and connectrpc-health together | Accepted |
 <!-- end own -->
