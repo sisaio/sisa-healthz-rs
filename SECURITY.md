@@ -23,10 +23,12 @@ not in a public issue.
 
 ## What counts
 
+<!-- own: counts -->
 A check's description or details reaching `/health` with a credential, a connection string or a
 query in it is a vulnerability, as is any way for a request to a probe to run a check or block
 the poller. `/health` itself is meant for an admin port; serving it publicly is a deployment
 choice, not a vulnerability.
+<!-- end own -->
 
 ## Verifying a release
 
