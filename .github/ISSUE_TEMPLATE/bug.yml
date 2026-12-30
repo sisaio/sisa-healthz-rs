@@ -8,6 +8,7 @@ body:
       value: |
         Thanks for reporting. For a security problem, don't open an issue: report it privately as
         [SECURITY.md](https://github.com/sisaio/sisa-healthz-rs/blob/main/SECURITY.md) explains.
+  # own: area
   - type: dropdown
     id: crate
     attributes:
@@ -23,6 +24,7 @@ body:
         - Not sure
     validations:
       required: true
+  # end own
   - type: input
     id: version
     attributes:
@@ -49,18 +51,18 @@ body:
     id: logs
     attributes:
       label: Errors and logs
-      description: The error, and logs with `RUST_LOG=sisa_healthz_core=debug` if you can. Check errors can name hosts, and this issue is public, so replace anything you don't want seen.
+      description: The error, and logs with `RUST_LOG=sisa_healthz=debug` if you can. This issue is public, so replace any name, key, address or value you don't want seen.
       render: text
   - type: input
     id: server
     attributes:
       label: Server
-      description: For a dependency check. The server, its version, and how it runs.
-      placeholder: "PostgreSQL 17 behind PgBouncer"
+      description: The server involved, if any, its version, and how it runs (one server, replicas, a cluster).
+      placeholder: "Redis 8, one primary"
   - type: input
     id: environment
     attributes:
       label: Rust version and OS
-      placeholder: "rustc 1.94.0, Linux x86_64"
+      placeholder: "rustc 1.100.1, Linux x86_64"
     validations:
       required: true
